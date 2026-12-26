@@ -6,7 +6,7 @@
 
 **Ride the glass above the clouds. At the purple fork, throw yourself off the right edge.**
 
-[**▶ Play in your browser**](https://skyflow-rush.vercel.app/)　 ·　 [**Download the offline game**](https://github.com/thatsavant/skyflow-rush/releases/download/v1.0.0/Skyflow-Rush.html)　 ·　 [**Get the 4K film**](https://github.com/thatsavant/skyflow-rush/releases/download/v1.0.0/Skyflow-Rush-4K.mp4)
+[**▶ Play in your browser**](https://skyflow-rush.vercel.app/)　 ·　 [**Download the offline game**](https://github.com/thatsavant/skyflow-rush/releases/download/v1.0.0/Skyflow-Rush.html)　 ·　 [**Watch the trailer**](https://skyflow-rush.vercel.app/watch.html)
 
 **1,474 m** of course　 /　 **2** routes　 /　 **26** gold rings　 /　 **6** sky rings
 
@@ -18,7 +18,7 @@ Halfway down the course, a purple strip appears on the right bank. Stay in the c
 
 <div align="center">
 
-[![The sled leaves the upper bank and lands on Undercurrent](media/undercurrent.gif)](https://github.com/thatsavant/skyflow-rush/releases/tag/v1.0.0)
+[![The sled leaves the upper bank and lands on Undercurrent](media/undercurrent.gif)](https://skyflow-rush.vercel.app/watch.html)
 
 **The complete run · 42 seconds**  
 [Download 1080p · 85 MB](https://github.com/thatsavant/skyflow-rush/releases/download/v1.0.0/Skyflow-Rush-X.mp4)　 ·　 [Download 4K · 303 MB](https://github.com/thatsavant/skyflow-rush/releases/download/v1.0.0/Skyflow-Rush-4K.mp4)
@@ -88,3 +88,4 @@ The build writes the standalone HTML and [public/index.html](public/index.html).
 Built by [@thatsavant](https://github.com/thatsavant) with Three.js, GLSL and Web Audio　 ·　 [Play Skyflow Rush ↗](https://skyflow-rush.vercel.app/)
 
 </div>
+

@@ -9,3 +9,5 @@ film/
 rush/debug.js
 .vercel
 .env*
+!public/watch.html
+!public/trailer.mp4
