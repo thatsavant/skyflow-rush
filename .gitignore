@@ -1,0 +1,12 @@
+node_modules/
+.vercel/
+checks/
+film/
+*.mp4
+*.html
+!public/index.html
+!rush/index.html
+rush/debug.js
+.vercel
+.env*
+.env*
