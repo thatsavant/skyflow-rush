@@ -1,0 +1,20 @@
+{
+  "name": "skyflow-rush",
+  "version": "1.0.0",
+  "description": "Skyflow | Prism Falls, an offline Three.js waterslide time trial",
+  "scripts": {
+    "test": "npm run build && node verify-rush.cjs && node branch-test.cjs",
+    "build": "node build-rush.cjs",
+    "verify": "node rush-test.cjs",
+    "bake": "node bake.cjs"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.1",
+    "pngjs": "^7.0.0",
+    "three": "^0.188.0"
+  },
+  "license": "UNLICENSED"
+}

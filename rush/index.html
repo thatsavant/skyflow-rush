@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Skyflow Rush · Prism Falls</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent} 
+:root{font-family:"Segoe UI",Arial,sans-serif;color:white;font-weight:600;--pad:clamp(24px,4.25vw,96px);--shadow:0 2px 14px #05355852;--ink:#092452;--frost:rgba(6,42,85,.34)}
+body{margin:0;overflow:hidden;background:#348ce0;user-select:none;touch-action:none}
+canvas,main,.shade,.veil,#loading{position:fixed;inset:0;width:100vw;height:100dvh;display:block}
+main{pointer-events:none;isolation:isolate}
+.shade{background:linear-gradient(180deg,rgba(2,34,86,.36),transparent 21%,transparent 57%,rgba(2,34,95,.08) 65%,rgba(0,28,78,.6) 100%);z-index:-1;transition:opacity .45s}
+button,select,input{pointer-events:auto;cursor:pointer;font:inherit;color:inherit;border:0;outline-offset:4px}
+button{display:inline-flex;align-items:center;justify-content:center;background:none;gap:10px;border-radius:100px;transition:transform .16s,background .16s,box-shadow .16s;white-space:nowrap}
+button:focus-visible,select:focus-visible{outline:3px solid #ffdb71}
+button:active{transform:scale(.955)}
+button svg{width:21px;height:21px;flex:none}
+svg{stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-width:2;display:block}
+[hidden]{display:none!important}
+header{display:flex;align-items:center;justify-content:space-between;position:absolute;top:clamp(19px,4.9vh,70px);left:var(--pad);right:var(--pad)}
+.logo{display:flex;align-items:center;font:italic 900 clamp(26px,2.3vw,44px)/1 Arial,sans-serif;letter-spacing:-.073em;filter:drop-shadow(0 2px 8px #033f8066);gap:.32em}
+.logo svg{width:1.47em;height:1.18em;fill:white;stroke:none}
+.tools,.actions,.meta,.stat,.row,.touch,.hint,.detail{display:flex;align-items:center}
+.tools{gap:10px}
+.round,.glass{background:var(--frost);border:1px solid #ffffff6b;box-shadow:0 3px 14px #00367515;backdrop-filter:blur(15px)}
+.round{width:clamp(42px,3.48vw,60px);aspect-ratio:1;padding:0}
+.round svg{width:47%;height:47%}
+#home{position:absolute;bottom:max(7.2vh,32px);left:var(--pad);right:var(--pad);display:flex;align-items:flex-end;justify-content:space-between;gap:26px}
+h1,h2,p{margin:0}
+h1,h2{font-family:Arial,sans-serif;font-weight:900;font-style:italic;letter-spacing:-.073em;line-height:.99}
+h1{font-size:clamp(65px,6.52vw,144px);margin:0 0 .22em -.028em;text-shadow:0 5px 34px #06357146}
+.meta{font-size:clamp(15px,1.23vw,24px);text-shadow:var(--shadow);gap:1.15em}
+.meta i{width:4px;height:4px;border-radius:50%;background:#ffffffbd}
+.stat{gap:.54em}
+.stat svg{width:1.29em;height:1.29em}
+.actions{gap:14px;padding-bottom:3px}
+.pill{height:clamp(58px,4.66vw,88px);padding:0 1.68em;font-size:clamp(17px,1.33vw,26px);font-weight:700;letter-spacing:-.03em;gap:.72em}
+.pill svg{width:1.26em;height:1.26em}
+.white{color:var(--ink);background:white;box-shadow:0 5px 20px #00335b35}
+.white svg{color:#106aed}
+@media(hover:hover){button:hover{transform:translateY(-2px)}.round:hover,.glass:hover{background:#0b3978a6}.white:hover{box-shadow:0 6px 27px #00236554;background:#eefaff}}
+#loading{display:grid;place-content:center;background:linear-gradient(147deg,#1c64ce,#1ac7f4);text-align:center;transition:opacity .3s;z-index:4}
+#loading small{margin-top:18px;letter-spacing:.14em;text-transform:uppercase}
+.veil{background:#04234b5c;display:grid;place-items:center;pointer-events:auto;backdrop-filter:blur(10px);padding:16px}
+.panel{width:min(422px,100%);border-radius:30px;background:#08285ae8;box-shadow:0 28px 92px #021a4990;border:1px solid #ffffff40;padding:30px;max-height:94dvh;overflow:auto;touch-action:pan-y}
+.row{justify-content:space-between;gap:10px;margin-bottom:23px}
+.row:last-child{margin:0}
+h2{font-size:37px;letter-spacing:-.055em}
+.panel button.round{width:38px}
+.panel .pill{width:100%;height:52px;font-size:17px;margin-top:11px}
+.panel p{color:#d6ecff;line-height:1.55;font-size:15px;font-weight:500}
+select{background:#1d4981;border:1px solid #ffffff59;border-radius:12px;padding:8px;font-size:15px}
+input{width:21px;height:21px;accent-color:#20c1f8}
+.detail{justify-content:space-between;gap:8px;margin:12px 0}
+.detail b{color:#bbe6ff;font-weight:500}
+.keys{margin:18px 0;border-top:1px solid #ffffff38;padding:6px 0 0;font-size:14px}
+#hud{position:absolute;inset:0;font-variant-numeric:tabular-nums;text-shadow:var(--shadow)}
+#raceStats{display:flex;align-items:center;gap:20px;position:absolute;top:clamp(19px,4.9vh,70px);left:var(--pad);height:clamp(42px,3.48vw,60px);padding:0 20px;border-radius:34px;font-weight:700;font-size:19px}
+#raceStats .stat+ .stat{border-left:1px solid #ffffff65;padding-left:19px}
+#raceStats svg{width:20px;height:20px}
+#progress{width:min(34vw,630px);height:5px;background:#032e625c;border-radius:20px;position:absolute;left:50%;transform:translateX(-50%);top:calc(clamp(19px,4.9vh,70px) + clamp(21px,1.74vw,30px));box-shadow:0 1px 5px #08426d30}
+#bar{position:relative;background:white;height:100%;width:0;border-radius:10px}
+#bar:after{content:'';position:absolute;top:-4px;right:-6px;background:#fff;border-radius:50%;width:13px;height:13px;box-shadow:0 1px 5px #0035585e}
+#speed{font:italic 900 clamp(44px,5.4vw,108px)/1 Arial;letter-spacing:-.07em;position:absolute;bottom:6vh;left:var(--pad)}
+#speed small{font:italic 800 .28em Arial;letter-spacing:0}
+#note,#hint{position:absolute;top:23%;left:50%;transform:translateX(-50%);font:bold italic 28px Arial;text-shadow:0 2px 7px #002546a8}
+#hint{top:auto;bottom:6.5vh;border-radius:32px;font:600 15px "Segoe UI",Arial;padding:13px 22px;white-space:nowrap}
+#result{text-align:center}
+#result h2{margin:0 0 15px}
+#score{font:italic 900 55px/1 Arial;letter-spacing:-.06em;margin-bottom:15px}
+#result p{margin-bottom:17px}
+#touch{position:absolute;bottom:max(4vh,20px);right:var(--pad);gap:12px}
+#touch button{width:64px}
+body[data-state="run"] .shade{opacity:.4}
+body[data-state="run"] .logo,body[data-state="run"] .secondary{display:none}
+body[data-state="run"] header{justify-content:flex-end}
+body.clean[data-state="run"] main{opacity:0}
+body.clean[data-state="run"] main button{pointer-events:none}
+@media(max-width:910px){
+ #home{flex-direction:column;align-items:flex-start;gap:25px}
+ #progress{top:86px;width:calc(100% - 2 * var(--pad))}
+ #hint{bottom:17vh;font-size:13px}
+}
+@media(max-width:620px){
+ :root{--pad:20px}
+ .round{width:38px}.tools{gap:7px}
+ .logo{font-size:24px}.actions{gap:10px;width:100%}
+ .pill{height:54px;padding:0 .85em;font-size:16px;flex:1;gap:8px}
+ h1{font-size:clamp(50px,13vw,74px)}
+ #home{bottom:max(33px,6.5vh)}
+ .meta{font-size:14px;gap:.9em}
+ #raceStats{height:39px;font-size:16px;gap:12px;padding:0 13px}
+ #raceStats .stat+.stat{padding-left:11px}
+ #progress{top:calc(4.9vh + 54px)}
+ .panel{padding:23px}
+}
+@media(max-height:535px) and (orientation:landscape){
+ h1{font-size:48px}.pill{height:48px;font-size:15px;padding:0 1.2em}
+ #home{flex-direction:row;align-items:flex-end;bottom:24px}
+ .meta{font-size:13px}.round{width:38px}.actions{gap:9px}
+ #progress{top:70px}#hint{bottom:23px}
+}
+@media(min-width:2200px){
+ :root{--pad:4.1vw}
+ .logo{font-size:2.25vw}.round{width:3.25vw}
+ .tools,.actions{gap:.84vw}
+ h1{font-size:6.2vw}.pill{height:4.4vw;font-size:1.29vw}
+ .meta{font-size:1.12vw}
+ #raceStats{height:3.25vw;padding:0 1.4vw;gap:1.25vw;font-size:1.38vw}
+ #raceStats .stat+.stat{padding-left:1.25vw}
+ #raceStats svg{width:1.3vw;height:1.3vw}
+ #progress{top:calc(clamp(19px,4.9vh,70px) + 1.625vw);height:.32vw;width:33vw}
+ #bar:after{width:.85vw;height:.85vw;top:-.265vw}
+ #hint{font-size:1vw;padding:.7vw 1.4vw}
+ #speed{font-size:5vw}
+ #note{font-size:2vw}
+ .panel{zoom:1.45}
+ .panel .pill{height:52px;font-size:17px}
+}
+ .logo em{color:#082856;background:#c5ff45;font:italic 900 .44em Arial;letter-spacing:-.04em;padding:.24em .44em;border-radius:.3em;transform:skew(-6deg)}
+ #note{white-space:nowrap;top:25%;font-size:clamp(20px,2.3vw,52px)}
+ #pace{position:absolute;bottom:7vh;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:#05234bba;padding:10px 20px;backdrop-filter:blur(12px);border-radius:12px;border:1px solid #fffa;font:italic 800 clamp(16px,1.5vw,42px) Arial;white-space:nowrap;text-shadow:none}
+ #pace:empty{display:none}
+ #pace.danger{background:#c43917ed;color:white}
+ #pace.fork{pointer-events:auto;cursor:pointer;background:#7025bdeb;color:white}
+ #pace.flight{background:#bfff3bec;color:#042653}
+ #warn,#black{position:absolute;inset:0;opacity:0;pointer-events:none}
+ #warn{box-shadow:inset 0 0 12vw #fa3b13}
+ #black{background:#051937}
+ #hint{top:15%;bottom:auto;padding:9px 18px}
+ .meta{flex-wrap:wrap}
+ #speed small{letter-spacing:-.04em}
+ #summary{white-space:pre-line}
+ @media(max-width:910px){
+ #hint{top:110px}
+ #note{top:30%}
+ #pace{bottom:19vh}
+ }
+ @media(max-width:620px){
+ .logo{font-size:21px}
+ .logo em{display:none}
+ #speed{font-size:38px}
+ #touch{gap:6px}
+ #touch button{width:49px}
+ .meta{gap:.65em}
+ #raceStats{font-size:14px}
+ #raceStats .stat{gap:6px}
+ #hint{font-size:12px;top:15vh}
+ }
+ @media(max-height:535px){
+ #hint{display:none}
+ #pace{bottom:5vh}
+ #note{top:26%}
+ }
+ </style></head>
+<body data-state="home">
+<svg style="position:absolute;width:0;height:0"><defs>
+<symbol id="wave" viewBox="0 0 54 40"><path d="M1 26C13 25 16 3 37 3c6 0 11 2 15 6C32 1 27 34 1 26ZM2 30C26 35 34 5 52 13c-15 0-18 34-50 17ZM19 37c17 0 22-17 33-19-3 13-18 23-33 19Z"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="14" r="8.4"/><path d="M10 2h4M12 2v3M19 5l1.5 1.5M12 14l3-4"/></symbol>
+<symbol id="ring" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.7" stroke-width="3.2"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4.5Q6 2 8.4 3.4L21 11q1.5 1 0 2L8.4 20.6Q6 22 6 19.5Z" stroke="none" fill="currentColor"/></symbol>
+</defs></svg>
+<div id="loading"><div class="logo"><svg><use href="#wave"/></svg>Skyflow <em>RUSH</em></div><small>Preparing the ride</small></div>
+<main>
+<div class="shade"></div>
+<header>
+<div class="logo"><svg><use href="#wave"/></svg>Skyflow <em>RUSH</em></div>
+<div class="tools">
+<button class="round secondary" id="sound" title="Sound (M)" aria-label="Mute sound"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path id="speaker" d="M16 8q4 4 0 8M19 5q7 7 0 14"/></svg></button>
+<button class="round secondary" id="settings" title="Settings & controls" aria-label="Settings and controls"><svg viewBox="0 0 24 24"><path d="M10 2h4l.7 2.4 2 .9 2.2-1.1 2.5 3.6-1.7 1.9.2 2.5 2 1.6-1.7 4-2.6-.4-1.8 1.5-.1 2.5-4.5.6-1-2.3-2.3-.8-2.1 1.3-3-3.3 1.3-2.2-.6-2.4-2.1-1.2 1.1-4.2 2.6.1 1.7-1.8-.2-2.4Z" transform="rotate(8 12 12) scale(.92) translate(1 1)"/><circle cx="12" cy="12" r="3.5"/></svg></button>
+<button class="round secondary" id="fullscreen" title="Fullscreen (F)" aria-label="Toggle fullscreen"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5M9 20H4v-5"/></svg></button>
+<button hidden class="round" id="view" title="Switch camera (V)" aria-label="Switch camera"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="14" height="12" rx="3"/><path d="m16 10 6-4v12l-6-4"/></svg></button>
+<button hidden class="round" id="pause" title="Pause (Esc)" aria-label="Pause"><svg viewBox="0 0 24 24" stroke-width="3.5"><path d="M8 5v14M16 5v14"/></svg></button>
+</div>
+</header>
+<section id="home">
+<div><h1>Prism Falls</h1>
+<div class="meta">
+<span class="stat"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M9 6h8a3 3 0 0 1 0 6H7a3 3 0 0 0 0 6h8"/></svg>1,474 m</span>
+<i></i><span class="stat"><svg style="color:#ffe48a"><use href="#ring"/></svg>26 rings</span><i></i><span class="stat">2 routes</span>
+<i id="bestDot" hidden></i><span class="stat" id="best" hidden></span>
+</div></div>
+<div class="actions"><button id="scenic" class="pill glass"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M12 1v1M5 3l1 1m12 0 1-1M2 9h2m16 0h2M2 15q2.5-2 5 0t5 0 5 0 5 0M2 20q2.5-2 5 0t5 0 5 0 5 0"/></svg>Scenic ride</button>
+<button id="playBtn" class="pill white"><svg><use href="#play"/></svg>Race</button></div>
+</section>
+<section id="hud" hidden>
+<div id="raceStats" class="glass"><span class="stat"><svg><use href="#clock"/></svg><span id="timer"></span></span><span class="stat"><svg style="color:#ffe174"><use href="#ring"/></svg><span id="count"></span></span></div>
+<div id="progress"><div id="bar"></div></div>
+<div id="speed"><span id="velocity"></span> <small>km/h</small></div>
+<div id="note"></div>
+<div id="pace"></div>
+<div id="warn"></div>
+<div id="black"></div>
+<div id="hint" class="glass"></div>
+<div id="touch" class="touch" hidden><button class="round glass" id="jump" aria-label="Jump"><svg viewBox="0 0 24 24"><path d="M3 19h18M12 15V4m-6 6 6-6 6 6"/></svg></button><button class="round glass" id="brake" aria-label="Brake"><svg viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></svg></button><button class="round glass" id="tuck" aria-label="Tuck"><svg viewBox="0 0 24 24"><path d="m5 15 7-7 7 7m-14-7 7-6 7 6"/></svg></button></div>
+</section>
+<div class="veil" id="modal" hidden>
+<div class="panel" id="options">
+<div class="row"><h2 id="heading">Settings</h2><button class="round" id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+<label class="row">Resolution<select id="quality"><option value="auto">Auto · up to 4K</option><option value="720">HD · 720p</option><option value="1080">Full HD · 1080p</option><option value="1440">QHD · 1440p</option><option value="2160">4K · 2160p</option></select></label>
+<label class="detail">Sound effects<input type="checkbox" checked id="audio"></label>
+<label class="detail">Reduced camera motion<input type="checkbox" id="steady"></label>
+<div class="keys">
+<div class="detail"><b>Steer</b>A / D · ← / → · Drag</div>
+<div class="detail"><b>Tuck / Brake</b>W / S · ↑ / ↓</div>
+<div class="detail"><b>Lower route at fork</b>E / Tap prompt</div>
+<div class="detail"><b>Jump / Switch camera</b>Space / V</div>
+<div class="detail"><b>Look back / Hide HUD</b>C / H</div>
+<div class="detail"><b>Pause / Restart</b>Esc / R</div>
+</div>
+<p>Carve high on blue banks and turn down for speed. Red edges drop away. Steer back over the water to save a launch. Tuck on the glowing ramps to clear gaps. Jump over drains. Each fall costs two seconds and returns you to a checkpoint.</p>
+<div id="pauseActions"><button class="pill white" id="resume">Resume</button><button class="pill glass" id="restart">Restart</button><button class="pill" id="quit">Main menu</button></div>
+</div>
+<div class="panel" id="result" hidden>
+<h2 id="caption">Finish</h2><div id="score"></div>
+<p id="summary"></p>
+<button id="again" class="pill white">Ride again</button><button class="pill glass" id="back">Main menu</button>
+</div></div>
+</main>
+<!--GAME-->
+</body></html>
+
+
+
+
